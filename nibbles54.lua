@@ -10,6 +10,7 @@
 
 local table = table
 local string = string
+
 local unpack <const> = table.unpack
 local tostring <const> = tostring
 local rawequal <const> = rawequal
@@ -18,6 +19,7 @@ local concat <const> = table.concat
 local select <const> = select
 local format <const> = string.format
 local getmetatable <const> = getmetatable
+
 local str_buf = {}
 local str_bufsize = 0
 local Num2Bin = {"0000", "0001", "0010", "0011", "0100", "0101", "0110", "0111", "1000", "1001", "1010", "1011", "1100", "1101", "1110", "1111"}
@@ -28,10 +30,10 @@ local CTZ = {0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0}
 local Nibbles = {Code = true, Decode = true, Reverse = true, Slice = true, Rotate = true, Eq = true, SwapBit = true, GetBit = true, popcount = true, parity = true, tostrbit = true, tostrbyte = true, clz = true, ctz = true, anchor = true, state = true}
 
 -----------------------------------------------------------------------------
--- Declaring Nibbles
+-- Declaring module
 -----------------------------------------------------------------------------
 
-local Code <const> = function(bits, ...)
+local function Code(bits, ...)
     local bits <const> = bits
     local bits_t <const> = type(bits)
     local bits_is <const> = bits_t == "table"
